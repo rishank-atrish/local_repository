@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - API Testing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .test-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .status.success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #3c3;
+            display: block;
+        }
+
+        .status.error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #c33;
+            display: block;
+        }
+
+        .status.info {
+            background: #eef;
+            color: #33c;
+            border: 1px solid #33c;
+            display: block;
+        }
+
+        .response-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            color: #764ba2;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 LearnHub - API Connection Test</h1>
+        <p class="subtitle">Test the connection between frontend and backend server</p>
+
+        <!-- API Connection Test -->
+        <div class="test-section">
+            <h2>🔗 Test API Connection</h2>
+            <div id="connectionStatus" class="status"></div>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="testConnection()">Test Connection</button>
+            </div>
+            <div id="connectionResponse" class="response-box" style="display: none;"></div>
+        </div>
+
+        <!-- Registration Test -->
+        <div class="test-section">
+            <h2>📝 Test User Registration</h2>
+            <div id="registrationStatus" class="status"></div>
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="regName" placeholder="Enter full name" value="Test User">
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="Enter email" value="testuser@example.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="Enter password" value="TestPass123">
+            </div>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="testRegistration()">Register User</button>
+                <button class="btn-secondary" onclick="clearRegistration()">Clear</button>
+            </div>
+            <div id="registrationResponse" class="response-box" style="display: none;"></div>
+        </div>
+
+        <!-- Login Test -->
+        <div class="test-section">
+            <h2>🔐 Test User Login</h2>
+            <div id="loginStatus" class="status"></div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter email" value="testuser@example.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" value="TestPass123">
+            </div>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="testLogin()">Login</button>
+                <button class="btn-secondary" onclick="clearLogin()">Clear</button>
+            </div>
+            <div id="loginResponse" class="response-box" style="display: none;"></div>
+        </div>
+
+        <!-- Run All Tests -->
+        <div class="test-section">
+            <h2>🧪 Run All Tests</h2>
+            <p style="color: #666; margin-bottom: 1rem;">Run all tests in sequence to verify full functionality</p>
+            <div class="test-controls">
+                <button class="btn-primary" onclick="runAllTests()">Run All Tests</button>
+            </div>
+            <div id="allTestsStatus" class="status"></div>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">← Back to Home</a> | 
+            <a href="login.html">Go to Login</a> | 
+            <a href="signup.html">Go to Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000';
+        const API_URL = `${API_BASE_URL}/api/auth`;
+
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+        }
+
+        function showResponse(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+            element.style.display = 'block';
+        }
+
+        async function testConnection() {
+            showStatus('connectionStatus', 'Testing connection...');
+            const responseBox = document.getElementById('connectionResponse');
+            responseBox.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/`);
+                const data = await response.text();
+                showResponse('connectionResponse', `Status: ${response.status}\n${data}`);
+                showStatus('connectionStatus', '✅ API Connection Successful!', 'success');
+            } catch (error) {
+                showResponse('connectionResponse', `Error: ${error.message}`);
+                showStatus('connectionStatus', `❌ Connection Failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testRegistration() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !email || !password) {
+                showStatus('registrationStatus', '❌ Please fill in all fields', 'error');
+                return;
+            }
+
+            showStatus('registrationStatus', 'Registering user...');
+            const responseBox = document.getElementById('registrationResponse');
+            responseBox.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        confirmPassword: password
+                    })
+                });
+
+                const data = await response.json();
+                showResponse('registrationResponse', data);
+
+                if (response.ok) {
+                    showStatus('registrationStatus', '✅ Registration Successful!', 'success');
+                } else {
+                    showStatus('registrationStatus', `❌ Registration Failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResponse('registrationResponse', `Error: ${error.message}`);
+                showStatus('registrationStatus', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showStatus('loginStatus', '❌ Please fill in all fields', 'error');
+                return;
+            }
+
+            showStatus('loginStatus', 'Logging in...');
+            const responseBox = document.getElementById('loginResponse');
+            responseBox.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+                showResponse('loginResponse', data);
+
+                if (response.ok) {
+                    showStatus('loginStatus', '✅ Login Successful!', 'success');
+                } else {
+                    showStatus('loginStatus', `❌ Login Failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResponse('loginResponse', `Error: ${error.message}`);
+                showStatus('loginStatus', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        function clearRegistration() {
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('registrationStatus').innerHTML = '';
+            document.getElementById('registrationResponse').style.display = 'none';
+        }
+
+        function clearLogin() {
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginStatus').innerHTML = '';
+            document.getElementById('loginResponse').style.display = 'none';
+        }
+
+        async function runAllTests() {
+            showStatus('allTestsStatus', 'Running all tests...');
+            
+            // Test 1: Connection
+            await testConnection();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Test 2: Registration
+            await testRegistration();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Test 3: Login
+            await testLogin();
+
+            showStatus('allTestsStatus', '✅ All tests completed!', 'info');
+        }
+    </script>
+</body>
+</html>

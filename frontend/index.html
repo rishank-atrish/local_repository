@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-menu .btn-login {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid white;
+        }
+
+        .nav-menu .btn-login:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .nav-menu .btn-signup {
+            background: white;
+            color: #667eea;
+        }
+
+        .nav-menu .btn-signup:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-menu .btn-profile {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid white;
+        }
+
+        .nav-menu .btn-profile:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .nav-menu .btn-logout {
+            background: white;
+            color: #667eea;
+        }
+
+        .nav-menu .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Profile Page */
+        .profile-page {
+            display: block;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            animation: slideUp 0.5s ease;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .profile-info h2 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .profile-info p {
+            margin: 0;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .profile-section {
+            margin: 2rem 0;
+        }
+
+        .profile-section h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .enrolled-courses-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .enrolled-course-item {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .enrolled-course-item h4 {
+            margin: 0;
+            color: #333;
+        }
+
+        .enrolled-course-item p {
+            margin: 0.3rem 0 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Responsive Menu */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-menu a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+
+        /* Home Page */
+        .home-page {
+            display: block;
+        }
+
+        /* Courses Page */
+        .courses-page {
+            display: block;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-bar button {
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background: #764ba2;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .courses-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .courses-container h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .course-card-content {
+            padding: 1.5rem;
+        }
+
+        .course-card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card-content p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .instructor {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        /* Course Detail Page */
+        .course-detail-page {
+            display: none;
+        }
+
+        .course-detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .course-detail-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-detail-header h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .course-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-meta-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .course-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .course-content-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .video-section {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .progress-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .progress-percentage {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .lessons-list {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .lessons-list h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .lesson-item {
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lesson-item:hover {
+            background: #f0f0f0;
+        }
+
+        .lesson-item.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .lesson-item.completed {
+            color: #4caf50;
+        }
+
+        .lesson-status {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .lesson-item.completed .lesson-status {
+            background: #4caf50;
+            border-color: #4caf50;
+            color: white;
+        }
+
+        .lesson-item.active .lesson-status {
+            background: white;
+            border-color: white;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+            flex: 1;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #d0d0d0;
+        }
+
+        .btn-back {
+            background: #f0f0f0;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .btn-back:hover {
+            background: #e0e0e0;
+        }
+
+        /* Certificate Section */
+        .certificate-container {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .certificate-container.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .certificate {
+            border: 3px solid #667eea;
+            padding: 2rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        }
+
+        .certificate-header {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .certificate-course-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 1rem 0;
+        }
+
+        .certificate-completion {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .certificate-date {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 2rem;
+        }
+
+        .certificate-seal {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-divider {
+            border-top: 1px solid #444;
+            margin: 2rem 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎓 LearnHub</h1>
+        <nav class="nav-menu" id="navMenu">
+            <a href="#" onclick="goHome(); return false;">🏠 Home</a>
+            <a href="#" onclick="goToCourses(); return false;">📚 Courses</a>
+            <!-- Login/Signup buttons - shown when logged out -->
+            <span id="authLinks" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="#" onclick="showLogin(); return false;" class="btn-login">🔓 Login</a>
+                <a href="#" onclick="showSignup(); return false;" class="btn-signup">✍️ Sign Up</a>
+            </span>
+            <!-- Profile/Logout buttons - shown when logged in -->
+            <span id="userLinks" style="display: none; gap: 2rem; align-items: center;">
+                <a href="#" onclick="showProfile(); return false;" class="btn-profile">👤 Profile</a>
+                <a href="#" onclick="handleLogout(); return false;" class="btn-logout">🚪 Logout</a>
+            </span>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="homePage" class="home-page">
+        <div class="hero-section">
+            <h2>Learn Anything, Anytime, Anywhere</h2>
+            <p>Explore our collection of expertly-crafted courses and advance your skills</p>
+        </div>
+
+        <div class="courses-container">
+            <h2>🔥 Trending Courses</h2>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Trending courses will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="coursesPage" class="courses-page" style="display: none;">
+        <div class="hero-section">
+            <h2>All Courses</h2>
+            <p>Explore our complete catalog of courses and find the perfect one for you</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search courses..." />
+                <button onclick="searchCourses()">🔍 Search</button>
+            </div>
+        </div>
+
+        <div class="courses-container">
+            <h2>Browse All Courses</h2>
+            <div class="courses-grid" id="allCoursesGrid">
+                <!-- All courses will be populated by JavaScript -->
+            </div>
+            <div id="noResults" class="no-results" style="display: none;">
+                No courses found. Try a different search term.
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Page -->
+    <div id="courseDetailPage" class="course-detail-page">
+        <div class="course-detail-container">
+            <button class="btn btn-back" onclick="goHome()">← Back to Courses</button>
+
+            <div class="course-detail-header">
+                <h2 id="courseDetailTitle"></h2>
+                <div class="course-meta">
+                    <div class="course-meta-item">
+                        <span class="course-meta-label">Instructor:</span>
+                        <span id="courseDetailInstructor"></span>
+                    </div>
+                    <div class="course-meta-item">
+                        <span class="course-meta-label">Duration:</span>
+                        <span id="courseDetailDuration"></span>
+                    </div>
+                    <div class="course-meta-item">
+                        <span class="course-meta-label">Rating:</span>
+                        <span class="rating" id="courseDetailRating"></span>
+                    </div>
+                </div>
+                <div class="course-description" id="courseDetailDescription"></div>
+            </div>
+
+            <div class="course-content-wrapper">
+                <!-- Main Video Section -->
+                <div class="video-section">
+                    <div class="video-player" id="videoPlayer">
+                        <video id="videoElement" controls>
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title" id="videoTitle"></div>
+                        <div class="video-description" id="videoDescription"></div>
+                    </div>
+                </div>
+
+                <!-- Sidebar with Progress and Lessons -->
+                <div class="sidebar">
+                    <!-- Progress Card -->
+                    <div class="progress-card">
+                        <h3>Your Progress</h3>
+                        <div class="progress-percentage" id="progressPercentage">0%</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                        </div>
+                        <div id="progressText" style="text-align: center; color: #666; font-size: 0.9rem;">
+                            0 of 0 lessons completed
+                        </div>
+                    </div>
+
+                    <!-- Lessons List -->
+                    <div class="lessons-list">
+                        <h3>📚 Lessons</h3>
+                        <div id="lessonsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousLesson()" disabled>← Previous</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextLesson()">Mark Complete & Next →</button>
+            </div>
+
+            <!-- Certificate -->
+            <div class="certificate-container" id="certificateContainer">
+                <div class="certificate">
+                    <div class="certificate-seal">🏆</div>
+                    <div class="certificate-header">Certificate of Completion</div>
+                    <div class="certificate-body">
+                        This certifies that you have successfully completed the course
+                    </div>
+                    <div class="certificate-course-name" id="certificateCourseName"></div>
+                    <div style="margin: 2rem 0; font-size: 1rem; color: #333;">
+                        ✓ 100% Progress Achieved
+                    </div>
+                    <div class="certificate-completion">
+                        You have mastered all the content and lessons in this course.
+                    </div>
+                    <div class="certificate-date" id="certificateDate"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="profile-page" style="display: none;">
+        <div class="profile-container">
+            <button class="btn btn-back" onclick="goHome()">← Back to Home</button>
+            
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h2 id="profileName"></h2>
+                        <p id="profileEmail"></p>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="enrolledCoursesCount">0</div>
+                        <div class="stat-label">Courses Enrolled</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="completedCoursesCount">0</div>
+                        <div class="stat-label">Courses Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="certificatesCount">0</div>
+                        <div class="stat-label">Certificates</div>
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>📚 My Enrolled Courses</h3>
+                    <div id="enrolledCoursesList" class="enrolled-courses-list">
+                        <p style="text-align: center; color: #999;">No courses enrolled yet</p>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" onclick="handleLogout()">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <!-- About Us Section -->
+            <div class="footer-section">
+                <h3>🎓 About LearnHub</h3>
+                <p>LearnHub is a comprehensive online learning platform dedicated to making quality education accessible to everyone. We believe in the power of learning and strive to provide world-class courses taught by industry experts.</p>
+                <p>Our mission is to empower learners worldwide with the skills and knowledge they need to succeed in their careers and personal growth.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>📖 Quick Links</h3>
+                <a href="#" onclick="goHome(); return false;">Home</a><br>
+                <a href="#" onclick="goToCourses(); return false;">Browse Courses</a><br>
+                <a href="#">About Us</a><br>
+                <a href="#">Contact Us</a><br>
+                <a href="#">FAQ</a>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-section">
+                <h3>🏆 Popular Categories</h3>
+                <a href="#">Web Development</a><br>
+                <a href="#">Mobile Development</a><br>
+                <a href="#">Data Science</a><br>
+                <a href="#">Programming</a><br>
+                <a href="#">Business</a>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-section">
+                <h3>📞 Contact Info</h3>
+                <p><strong>Email:</strong> support@learnhub.com</p>
+                <p><strong>Phone:</strong> +1 (800) 123-4567</p>
+                <p><strong>Address:</strong> 123 Learning Street, Education City, EC 12345</p>
+                <p style="margin-top: 1rem;">
+                    <strong>Follow Us:</strong><br>
+                    <a href="#">Facebook</a> | 
+                    <a href="#">Twitter</a> | 
+                    <a href="#">LinkedIn</a> | 
+                    <a href="#">Instagram</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 LearnHub. All rights reserved.</p>
+            <p>
+                <a href="#" style="color: #999; text-decoration: none;">Privacy Policy</a> | 
+                <a href="#" style="color: #999; text-decoration: none;">Terms of Service</a> | 
+                <a href="#" style="color: #999; text-decoration: none;">Sitemap</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="courses-data.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>
